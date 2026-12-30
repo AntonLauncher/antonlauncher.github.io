@@ -271,7 +271,58 @@ function ask() {
  document.getElementById('answer').textContent=a;
 }
 </script>
-</body><script>
+</body>
+<div id="downloadModal" style="
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+z-index:9999;
+align-items:center;
+justify-content:center;
+padding:20px;">
+
+  <div style="
+  background:#10251a;
+  border:2px solid #36d568;
+  border-radius:20px;
+  padding:25px;
+  width:100%;
+  max-width:400px;
+  text-align:center;
+  color:white;">
+
+    <h2 style="color:#55ef82">
+      💚 ANTON LAUNCHER
+    </h2>
+
+    <p>Оберіть свою систему:</p>
+
+    <button onclick="downloadApp('win11')">
+      🖥️ Windows 11
+    </button>
+
+    <br><br>
+
+    <button onclick="downloadApp('win10')">
+      💻 Windows 10
+    </button>
+
+    <br><br>
+
+    <button onclick="downloadApp('android')">
+      📱 Android
+    </button>
+
+    <br><br>
+
+    <button onclick="closeDownload()">
+      ✖ Закрити
+    </button>
+
+  </div>
+</div>
+<script>
 function openDownload() {
   document.getElementById("downloadModal").style.display = "flex";
 }
