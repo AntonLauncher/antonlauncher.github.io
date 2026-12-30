@@ -272,6 +272,31 @@ function ask() {
 }
 </script>
 </body>
+function openDownload() {
+  document.getElementById("downloadModal")
+    .style.display = "flex";
+}
+
+function closeDownload() {
+  document.getElementById("downloadModal")
+    .style.display = "none";
+}
+
+function downloadApp(system) {
+  const files = {
+    win11: "downloads/AntonLauncher.exe",
+    win10: "downloads/AntonLauncher.exe",
+    android: "downloads/AntonLauncher.apk"
+  };
+
+  const link = document.createElement("a");
+  link.href = files[system];
+  link.download = "";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 <div id="downloadModal" style="
 display:none;
 position:fixed;
