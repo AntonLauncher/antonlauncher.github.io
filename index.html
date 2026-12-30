@@ -373,3 +373,277 @@
   </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANTON LAUNCHER</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:#07130c;
+ color:#eaffed;
+ font-family:Arial,sans-serif;
+}
+header {
+ background:#0c2114;
+ border-bottom:1px solid #236d3b;
+ padding:25px 15px;
+ text-align:center;
+}
+.logo {
+ color:#48ed79;
+ font-size:30px;
+ font-weight:900;
+}
+header p {color:#9abca4}
+nav {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ padding:18px 10px;
+ background:#0a1b10;
+}
+button {
+ background:#174d2b;
+ border:1px solid #318b4b;
+ color:#eaffed;
+ padding:13px 18px;
+ border-radius:12px;
+ cursor:pointer;
+ font-weight:bold;
+ transition:.2s;
+}
+button:hover {
+ background:#278a46;
+ transform:translateY(-2px);
+}
+main {
+ max-width:950px;
+ margin:25px auto;
+ padding:15px;
+}
+section {
+ display:none;
+ background:#10251a;
+ border:1px solid #205d35;
+ border-radius:18px;
+ padding:22px;
+}
+section.active {display:block}
+h2 {color:#55ef82}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+ margin-top:20px;
+}
+.loader {
+ background:#0a1b10;
+ border:1px solid #23683a;
+ border-radius:15px;
+ padding:18px 10px;
+ text-align:center;
+}
+.loader .icon {font-size:38px}
+.loader h3 {color:#66ed8a}
+.loader button {width:100%}
+input,select {
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border-radius:9px;
+ border:1px solid #34834c;
+ background:#08170e;
+ color:white;
+}
+.info {
+ background:#0a1a10;
+ border-radius:12px;
+ padding:15px;
+ margin-top:15px;
+}
+footer {
+ text-align:center;
+ color:#80a98b;
+ padding:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💚 ANTON LAUNCHER</div>
+<p>Твій Minecraft. Твої правила.</p>
+</header>
+
+<nav>
+<button onclick="page('home')">🏠 Головна</button>
+<button onclick="page('versions')">🎮 Версії</button>
+<button onclick="page('mods')">🧩 Моди</button>
+<button onclick="page('boost')">⚡ FPS Boost</button>
+<button onclick="page('antoshka')">🤖 Антошка</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+<h2>Привіт! 👋</h2>
+<h3>Ласкаво просимо до ANTON LAUNCHER!</h3>
+<p>Обирай завантажувач Minecraft і переходь до потрібного розділу.</p>
+<button onclick="page('versions')">Обрати версію Minecraft →</button>
+<div class="info">
+💚 П'ять завантажувачів Minecraft в одному місці!
+</div>
+</section>
+
+<section id="versions">
+<h2>🎮 Завантажувачі Minecraft</h2>
+<p>Вибери потрібний завантажувач:</p>
+
+<div class="grid">
+<div class="loader">
+<div class="icon">🟩</div>
+<h3>Vanilla</h3>
+<p>Звичайний Minecraft</p>
+<button onclick="choose('Vanilla')">Обрати</button>
+</div>
+
+<div class="loader">
+<div class="icon">⚒️</div>
+<h3>Forge</h3>
+<p>Моди Forge</p>
+<button onclick="choose('Forge')">Обрати</button>
+</div>
+
+<div class="loader">
+<div class="icon">🧵</div>
+<h3>Fabric</h3>
+<p>Моди Fabric</p>
+<button onclick="choose('Fabric')">Обрати</button>
+</div>
+
+<div class="loader">
+<div class="icon">🔩</div>
+<h3>NeoForge</h3>
+<p>Моди NeoForge</p>
+<button onclick="choose('NeoForge')">Обрати</button>
+</div>
+
+<div class="loader">
+<div class="icon">🔍</div>
+<h3>OptiFine</h3>
+<p>Графіка та Zoom</p>
+<button onclick="choose('OptiFine')">Обрати</button>
+</div>
+</div>
+
+<div class="info" id="selected">
+Поки що нічого не вибрано.
+</div>
+</section>
+
+<section id="mods">
+<h2>🧩 Пошук модів</h2>
+<input id="modName" placeholder="Наприклад: JEI, Sodium, JourneyMap">
+<button onclick="searchMod()">🔎 Знайти мод</button>
+<div id="modResult" class="info">
+Введи назву мода.
+</div>
+</section>
+
+<section id="boost">
+<h2>⚡ FPS BOOST</h2>
+<div class="info">
+<h3>Sodium</h3>
+<p>Оптимізація графіки для Fabric.</p>
+<button onclick="link('https://modrinth.com/mod/sodium')">Відкрити</button>
+</div>
+<div class="info">
+<h3>Embeddium</h3>
+<p>Оптимізація графіки для Forge.</p>
+<button onclick="link('https://modrinth.com/mod/embeddium')">Відкрити</button>
+</div>
+<div class="info">
+<h3>Поради</h3>
+<p>Зменш дальність промальовування та вимкни непотрібні ефекти.</p>
+</div>
+</section>
+
+<section id="antoshka">
+<h2>🤖 Антошка</h2>
+<p>Привіт! Я Антошка, твій помічник!</p>
+<input id="question" placeholder="Напиши питання...">
+<button onclick="ask()">Запитати</button>
+<div class="info" id="answer">Чекаю на твоє питання!</div>
+</section>
+
+</main>
+
+<footer>
+ANTON LAUNCHER 2.0 💚
+<p>Створено з любов'ю до Minecraft</p>
+</footer>
+
+<script>
+function page(id) {
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+const links = {
+ Vanilla:'https://www.minecraft.net/download',
+ Forge:'https://files.minecraftforge.net/',
+ Fabric:'https://fabricmc.net/use/installer/',
+ NeoForge:'https://neoforged.net/',
+ OptiFine:'https://optifine.net/downloads'
+};
+
+function choose(name) {
+ document.getElementById('selected').innerHTML =
+ '<h3>Обрано: '+name+'</h3>'+
+ '<p>Вибери потрібну версію Minecraft у відповідному завантажувачі.</p>'+
+ '<button onclick="link(links[\''+name+'\'])">Перейти до '+name+'</button>';
+}
+
+function link(url) {
+ window.open(url,'_blank','noopener,noreferrer');
+}
+
+function searchMod() {
+ const name=document.getElementById('modName').value.trim();
+ if(!name) {
+  document.getElementById('modResult').textContent='Введи назву мода!';
+  return;
+ }
+ document.getElementById('modResult').innerHTML=
+ '<p>Пошук: '+safe(name)+'</p>'+
+ '<button onclick="link(\'https://www.curseforge.com/minecraft/search?search='+encodeURIComponent(name)+'\')">Шукати на CurseForge</button>';
+}
+
+function safe(s) {
+ const d=document.createElement('div');
+ d.textContent=s;
+ return d.innerHTML;
+}
+
+function ask() {
+ const q=document.getElementById('question').value.toLowerCase();
+ let a='Я поки вчуся! Запитай про Minecraft, моди або FPS.';
+ if(q.includes('привіт')) a='Привіт! Я Антошка! 💚';
+ else if(q.includes('fps')) a='Спробуй Sodium або Embeddium залежно від завантажувача.';
+ else if(q.includes('forge')) a='Forge — завантажувач модів Minecraft.';
+ else if(q.includes('fabric')) a='Fabric підтримує багато легких модів.';
+ else if(q.includes('optifine')) a='OptiFine додає налаштування графіки та Zoom.';
+ else if(q.includes('мод')) a='Зайди в розділ Моди та введи назву!';
+ document.getElementById('answer').textContent=a;
+}
+</script>
+</body>
+</html>
